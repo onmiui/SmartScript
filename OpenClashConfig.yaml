@@ -337,8 +337,6 @@ rule-providers+:
 rules:
   - 'RULE-SET,private,DIRECT'
   - 'RULE-SET,private_ip,DIRECT,no-resolve'
-  # DeepSeek 走直连（被分到代理时报 502）
-  - 'DOMAIN-SUFFIX,deepseek.com,DIRECT'
   # ---- 让「电脑上的 Clash Verge」直接拨号，不被路由器二次代理 ----
   # 只放行机场节点所在域名；换机场时改这两行即可（当前机场：routely.moe / ykkcloud.link）
   - 'DOMAIN-SUFFIX,routely.moe,DIRECT'
