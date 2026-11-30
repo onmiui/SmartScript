@@ -335,6 +335,8 @@ rule-providers+:
 
 # ---------- 规则（整份替换） ----------
 rules:
+  # 电视全直连（固定 IP 192.168.8.11）
+  - 'SRC-IP-CIDR,192.168.8.11/32,DIRECT'
   - 'RULE-SET,private,DIRECT'
   - 'RULE-SET,private_ip,DIRECT,no-resolve'
   # ---- 让「电脑上的 Clash Verge」直接拨号，不被路由器二次代理 ----
