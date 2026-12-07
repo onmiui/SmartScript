@@ -6,11 +6,15 @@
 # dns 是 map → 深合并，不动 fake-ip / fake-ip-filter；nameserver 是数组 → 整体替换
 dns:
   nameserver:
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
+    - https://dns.google/dns-query
+    - https://cloudflare-dns.com/dns-query
   direct-nameserver:
     - 223.5.5.5
     - 119.29.29.29
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
 
 proxy-groups:
   # ---------- 业务组（手动可切） ----------
