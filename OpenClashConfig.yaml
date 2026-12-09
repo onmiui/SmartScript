@@ -364,6 +364,13 @@ rule-providers+:
     interval: 86400
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/cn.mrs'
     path: './ruleset/cn_ip.mrs'
+  google:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/google.mrs'
+    path: './ruleset/google.mrs'
 
 # ---------- 规则（整份替换） ----------
 rules:
@@ -395,12 +402,7 @@ rules:
   - 'RULE-SET,tiktok_ip,TikTok,no-resolve'
   - 'RULE-SET,meta,Meta'
   - 'RULE-SET,facebook_ip,Meta,no-resolve'
-  - 'DOMAIN-SUFFIX,google.com,Google'
-  - 'DOMAIN-SUFFIX,google.com.hk,Google'
-  - 'DOMAIN-SUFFIX,googleapis.com,Google'
-  - 'DOMAIN-SUFFIX,gstatic.com,Google'
-  - 'DOMAIN-SUFFIX,googleusercontent.com,Google'
-  - 'DOMAIN-SUFFIX,youtube.com,Google'
+  - 'RULE-SET,google,Google'
   - 'RULE-SET,cryptocurrency,Crypto'
 
   - 'RULE-SET,geolocation-!cn,默认代理'
