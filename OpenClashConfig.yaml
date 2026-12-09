@@ -33,22 +33,6 @@ proxy-groups:
       - 美国自动选择
       - 其他节点自动选择
 
-  - name: AI
-    type: select
-    timeout: 5000
-    url: 'https://www.apple.com/library/test/success.html'
-    max-failed-times: 3
-    empty-fallback: REJECT
-    default-selected: 日本自动选择
-    proxies:
-      - 日本自动选择
-      - 节点自动选择
-      - 美国自动选择
-      - 新加坡自动选择
-      - 香港自动选择
-      - 台湾自动选择
-      - 其他节点自动选择
-
   - name: Google
     type: select
     timeout: 5000
@@ -63,6 +47,22 @@ proxy-groups:
       - 美国自动选择
       - 台湾自动选择
       - 节点自动选择
+      - 其他节点自动选择
+
+  - name: AI
+    type: select
+    timeout: 5000
+    url: 'https://www.apple.com/library/test/success.html'
+    max-failed-times: 3
+    empty-fallback: REJECT
+    default-selected: 日本自动选择
+    proxies:
+      - 日本自动选择
+      - 节点自动选择
+      - 美国自动选择
+      - 新加坡自动选择
+      - 香港自动选择
+      - 台湾自动选择
       - 其他节点自动选择
 
   - name: TikTok
