@@ -308,6 +308,20 @@ rule-providers+:
     interval: 86400
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/microsoft@cn.mrs'
     path: './ruleset/microsoft_cn.mrs'
+  google:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/google.mrs'
+    path: './ruleset/google.mrs'
+  google_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/google.mrs'
+    path: './ruleset/google_ip.mrs'
   ai:
     type: http
     behavior: domain
@@ -364,20 +378,6 @@ rule-providers+:
     interval: 86400
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/cn.mrs'
     path: './ruleset/cn_ip.mrs'
-  google:
-    type: http
-    behavior: domain
-    format: mrs
-    interval: 86400
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/google.mrs'
-    path: './ruleset/google.mrs'
-  google_ip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    interval: 86400
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/google.mrs'
-    path: './ruleset/google_ip.mrs'
 
 # ---------- 规则（整份替换） ----------
 rules:
@@ -404,13 +404,13 @@ rules:
   - 'RULE-SET,microsoft_cn,DIRECT'
   - 'DOMAIN,international-gfe.download.nvidia.com,DIRECT'
 
+  - 'RULE-SET,google,Google'
+  - 'RULE-SET,google_ip,Google,no-resolve'
   - 'RULE-SET,ai,AI'
   - 'RULE-SET,tiktok,TikTok'
   - 'RULE-SET,tiktok_ip,TikTok,no-resolve'
   - 'RULE-SET,meta,Meta'
   - 'RULE-SET,facebook_ip,Meta,no-resolve'
-  - 'RULE-SET,google,Google'
-  - 'RULE-SET,google_ip,Google,no-resolve'
   - 'RULE-SET,cryptocurrency,Crypto'
 
   - 'RULE-SET,geolocation-!cn,默认代理'
