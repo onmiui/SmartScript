@@ -381,22 +381,6 @@ rule-providers+:
 
 # ---------- 规则（整份替换） ----------
 rules:
-  - 'DOMAIN-SUFFIX,stun.nextcloud.com,DIRECT'
-  - 'IP-CIDR,46.225.95.169/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.voip.blackberry.com,DIRECT'
-  - 'IP-CIDR,20.93.239.169/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.m-online.net,DIRECT'
-  - 'IP-CIDR,212.18.0.14/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.wia.cz,DIRECT'
-  - 'IP-CIDR,80.250.1.162/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.sipthor.net,DIRECT'
-  - 'IP-CIDR,108.163.134.186/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.voipia.net,DIRECT'
-  - 'IP-CIDR,192.172.233.145/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.telnyx.com,DIRECT'
-  - 'IP-CIDR,192.76.120.66/32,DIRECT,no-resolve'
-  - 'DOMAIN-SUFFIX,stun.threema.ch,DIRECT'
-  - 'IP-CIDR,203.56.114.226/32,DIRECT,no-resolve'
   - 'DOMAIN-SUFFIX,onmiui.top,DIRECT'
   # ---- 让「手机/电脑上的 Clash」直接拨号，不被路由器二次代理 ----
   # 只放行机场节点所在域名；换机场时改这三行即可。当前机场（Ykk：interface.routely.moe / inbound.ykkcloud.link）（吹雪云：blowingsnowclouds.cc）
