@@ -382,15 +382,6 @@ rule-providers+:
 # ---------- 规则（整份替换） ----------
 rules:
   - 'DOMAIN-SUFFIX,onmiui.top,DIRECT'
-  # 放行 Lucky STUN 服务器
-  - 'DOMAIN-SUFFIX,stun.nextcloud.com,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.voip.blackberry.com,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.m-online.net,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.wia.cz,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.sipthor.net,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.voipia.net,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.telnyx.com,DIRECT'
-  - 'DOMAIN-SUFFIX,stun.threema.ch,DIRECT'
   # ---- 让「手机/电脑上的 Clash」直接拨号，不被路由器二次代理 ----
   # 只放行机场节点所在域名；换机场时改这三行即可。当前机场（Ykk：interface.routely.moe / inbound.ykkcloud.link）（吹雪云：blowingsnowclouds.cc）
   - 'DOMAIN-SUFFIX,interface.routely.moe,DIRECT'
