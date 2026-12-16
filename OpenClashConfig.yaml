@@ -381,12 +381,12 @@ rule-providers+:
 
 # ---------- 规则（整份替换） ----------
 rules:
+  - 'DOMAIN-SUFFIX,adspark.top,DIRECT'
   # ---- 让「手机/电脑上的 Clash」直接拨号，不被路由器二次代理 ----
   # 只放行机场节点所在域名；换机场时改这三行即可。当前机场（Ykk：interface.routely.moe / inbound.ykkcloud.link）（吹雪云：blowingsnowclouds.cc）
   - 'DOMAIN-SUFFIX,interface.routely.moe,DIRECT'
   - 'DOMAIN-SUFFIX,inbound.ykkcloud.link,DIRECT'
   - 'DOMAIN-SUFFIX,blowingsnowclouds.cc,DIRECT'
-  - 'DOMAIN-SUFFIX,adspark.top,DIRECT'
   # 电视全直连（固定 IP 192.168.8.11）
   - 'SRC-IP-CIDR,192.168.8.11/32,DIRECT'
   - 'RULE-SET,private,DIRECT'
