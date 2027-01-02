@@ -116,8 +116,8 @@ jobs:
           )
           # 地区自动选择组名称同步改为“地区-Smart智能选点”。
           content, region_count = re.subn(
-              r"\$\{name\}-自动选择",
-              "${name}-Smart智能选点",
+              r"(\$\{[A-Za-z_$][A-Za-z0-9_$]*\})-自动选择",
+              r"\1-Smart智能选点",
               content
           )
           if region_count < 1:
