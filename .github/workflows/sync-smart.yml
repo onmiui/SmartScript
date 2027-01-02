@@ -154,22 +154,33 @@ jobs:
               ):
                   raise RuntimeError(f"未找到 {key} 开关，停止更新")
 
-          # 5) 兼容旧版 QuickJS：后行断言 (?<!...) 在旧版 QuickJS 中无法解析，会导致脚本
-          # 在 App 内执行失败并误报“未找到 main 函数”。这些正则仅用于节点名匹配（.test），
-          # 因此改写为不含后行断言的等价写法；英国节点单独改写以保持原有匹配语义。
-          content = content.replace(
-              "(?:^|[^\\d\\s])\\s*(?<![A-Za-z])GBR?(?![A-Za-z])",
-              "(?:^|[^A-Za-z\\d\\s])GBR?(?![A-Za-z])|(?:^|[^\\d\\s])\\s+GBR?(?![A-Za-z])",
+          # 5) 兼容旧版 JS 引擎（如 ClashBox 内置的旧版 QuickJS）：上游的不可见字符清理
+          # 使用了 ES2024 的 v 标志正则（\p{...} 与 -- 字符类差集），旧引擎无法解析，
+          # 会导致脚本整体加载失败，App 误报“未找到 main(config, profileName) 函数”。
+          # 改回此前在旧引擎中可正常运行的显式字符类写法（去掉零宽/不可见字符，
+          # 保留 U+200C/U+200D 与变体选择符等有语义字符）。
+          INVISIBLE_FALLBACK = (
+              "/["
+              "\\u00AD\\u180E\\u200B\\u200E\\u200F\\u202A-\\u202E"
+              "\\u2060-\\u206F\\uFEFF\\u115F\\u1160\\u3164\\uFFA0"
+              "]/g"
           )
-          content = content.replace("(?<![A-Za-z])", "(?:^|[^A-Za-z])")
-          content = content.replace("(?<![\\d.])", "(?:^|[^\\d.])")
-          if "(?<=" in content or "(?<!" in content:
-              raise RuntimeError("脚本仍包含后行断言，旧版 QuickJS 无法解析，停止更新")
+          content, invisible_count = re.subn(
+              r"const invisibleCharsRegex\s*=\s*\r?\n?\s*/\[\\p\{Default_Ignorable_Code_Point\}.*?\]/gv;",
+              "const invisibleCharsRegex = " + INVISIBLE_FALLBACK + ";",
+              content,
+              count=1,
+              flags=re.S,
+          )
+          if invisible_count != 1:
+              raise RuntimeError("未找到 invisibleCharsRegex 的 v 标志正则，停止更新")
+          if "\\p{Default_Ignorable_Code_Point}" in content or "/gv" in content:
+              raise RuntimeError("脚本仍包含旧引擎不支持的 v 标志正则，停止更新")
 
           path = pathlib.Path("SmartScript.js")
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_text(content, encoding="utf-8")
-          print(f"同步完成：Smart 类型、Smart智能选点名称、{len(DISABLED_OPTIONS)} 个默认关闭开关、QuickJS 兼容改写已应用")
+          print(f"同步完成：Smart 类型、Smart智能选点名称、{len(DISABLED_OPTIONS)} 个默认关闭开关、旧引擎兼容改写已应用")
           PY
 
       - name: Commit changes
