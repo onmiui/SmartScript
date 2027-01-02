@@ -61,6 +61,25 @@ jobs:
               "AdBlock",
           ]
 
+          # 默认开启的开关：虚拟货币相关服务 + 全部地区节点策略组。
+          ENABLED_OPTIONS = [
+              "Crypto",
+              "香港",
+              "日本",
+              "美国",
+              "新加坡",
+              "台湾",
+              "韩国",
+              "英国",
+              "法国",
+              "德国",
+              "加拿大",
+              "澳大利亚",
+              "俄罗斯",
+              "印度",
+              "马来西亚",
+          ]
+
           req = urllib.request.Request(UPSTREAM, headers={"User-Agent": "GitHub-Actions"})
           content = urllib.request.urlopen(req).read().decode("utf-8")
 
@@ -154,6 +173,20 @@ jobs:
               ):
                   raise RuntimeError(f"未找到 {key} 开关，停止更新")
 
+          # 4.5) 确保虚拟货币与所有地区策略组默认开启。
+          for key in ENABLED_OPTIONS:
+              content, changed = re.subn(
+                  rf"(?m)^([ \t]*{re.escape(key)}:[ \t]*)false\b",
+                  r"\1true",
+                  content,
+                  count=1,
+              )
+              if changed == 0 and not re.search(
+                  rf"(?m)^[ \t]*{re.escape(key)}:[ \t]*true\b",
+                  content
+              ):
+                  raise RuntimeError(f"未找到 {key} 开关，停止更新")
+
           # 5) 兼容旧版 JS 引擎（如 ClashBox 内置的旧版 QuickJS）：上游的不可见字符清理
           # 使用了 ES2024 的 v 标志正则（\p{...} 与 -- 字符类差集），旧引擎无法解析，
           # 会导致脚本整体加载失败，App 误报“未找到 main(config, profileName) 函数”。
@@ -180,7 +213,7 @@ jobs:
           path = pathlib.Path("SmartScript.js")
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_text(content, encoding="utf-8")
-          print(f"同步完成：Smart 类型、Smart智能选点名称、{len(DISABLED_OPTIONS)} 个默认关闭开关、旧引擎兼容改写已应用")
+          print(f"同步完成：Smart 类型、Smart智能选点名称、{len(DISABLED_OPTIONS)} 个默认关闭开关、{len(ENABLED_OPTIONS)} 个默认开启开关、旧引擎兼容改写已应用")
           PY
 
       - name: Commit changes
