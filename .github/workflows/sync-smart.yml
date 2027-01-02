@@ -167,7 +167,7 @@ jobs:
           )
           content, invisible_count = re.subn(
               r"const invisibleCharsRegex\s*=\s*\r?\n?\s*/\[\\p\{Default_Ignorable_Code_Point\}.*?\]/gv;",
-              "const invisibleCharsRegex = " + INVISIBLE_FALLBACK + ";",
+              lambda _m: "const invisibleCharsRegex = " + INVISIBLE_FALLBACK + ";",
               content,
               count=1,
               flags=re.S,
