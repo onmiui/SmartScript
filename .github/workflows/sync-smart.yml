@@ -151,10 +151,22 @@ jobs:
               ):
                   raise RuntimeError(f"未找到 {key} 开关，停止更新")
 
+          # 5) 兼容旧版 QuickJS：后行断言 (?<!...) 在旧版 QuickJS 中无法解析，会导致脚本
+          # 在 App 内执行失败并误报“未找到 main 函数”。这些正则仅用于节点名匹配（.test），
+          # 因此改写为不含后行断言的等价写法；英国节点单独改写以保持原有匹配语义。
+          content = content.replace(
+              "(?:^|[^\\d\\s])\\s*(?<![A-Za-z])GBR?(?![A-Za-z])",
+              "(?:^|[^A-Za-z\\d\\s])GBR?(?![A-Za-z])|(?:^|[^\\d\\s])\\s+GBR?(?![A-Za-z])",
+          )
+          content = content.replace("(?<![A-Za-z])", "(?:^|[^A-Za-z])")
+          content = content.replace("(?<![\\d.])", "(?:^|[^\\d.])")
+          if "(?<=" in content or "(?<!" in content:
+              raise RuntimeError("脚本仍包含后行断言，旧版 QuickJS 无法解析，停止更新")
+
           path = pathlib.Path("SmartScript.js")
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_text(content, encoding="utf-8")
-          print(f"同步完成：Smart 类型、Smart智能选点名称、{len(DISABLED_OPTIONS)} 个默认关闭开关已应用")
+          print(f"同步完成：Smart 类型、Smart智能选点名称、{len(DISABLED_OPTIONS)} 个默认关闭开关、QuickJS 兼容改写已应用")
           PY
 
       - name: Commit changes
